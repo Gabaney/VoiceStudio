@@ -73,7 +73,7 @@ document.getElementById("knowBtn").addEventListener("click", function () {
   document.getElementById("nextBtn").click();
 });
 
-// "Say it" uses the phone's built-in voice to read the word aloud.
+// "Say it" reads the word aloud.
 // Phones load their voices a moment after the page opens, so we keep
 // the list up to date and pick an English voice when the button is tapped.
 let voices = [];
@@ -94,8 +94,18 @@ function showSpeakMessage(text) {
   document.getElementById("speakMsg").textContent = text;
 }
 
+// First we play a recorded sound from the audio folder (audio/achieve.mp3 and
+// so on). Recorded files work on every phone. If a word has no file yet
+// (for example a word you added yourself), we use the phone's own voice.
 function sayWord(word) {
   showSpeakMessage("");
+  const sound = new Audio("audio/" + word + ".mp3");
+  sound.play().catch(function () {
+    speakWithPhoneVoice(word);
+  });
+}
+
+function speakWithPhoneVoice(word) {
   if (!("speechSynthesis" in window)) {
     showSpeakMessage("This browser can't read words aloud. Try Chrome.");
     return;

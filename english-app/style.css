@@ -67,3 +67,5 @@ button {
 .stats span { display: block; font-size: 1.6rem; font-weight: 700; color: var(--accent); }
 .stats small { color: var(--muted); }
 ul { padding-left: 20px; }
+
+footer { padding: 16px; }

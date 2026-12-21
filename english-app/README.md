@@ -10,7 +10,8 @@ CSS and JavaScript, so it needs no install or build step.
 | `index.html` | The page: the three tabs (Learn, Quiz, Progress) and their buttons |
 | `style.css` | How it looks: colors, sizes, the card |
 | `words.js` | The word list (30 words). Add words here |
-| `app.js` | The code: flashcards, the quiz, and saving progress |
+| `app.js` | The code: flashcards, the quiz, the Say it button, and saving progress |
+| `audio/` | A recorded sound for each word, made with the free Kokoro voice |
 
 ## How to try it
 
