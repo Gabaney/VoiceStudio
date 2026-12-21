@@ -16,7 +16,7 @@ CSS and JavaScript, so it needs no install or build step.
 
 - On a computer: download this folder and double-click `index.html`.
 - On a phone: turn on GitHub Pages for this repository, then open
-  `https://<your-username>.github.io/voicestudio/english-app/`.
+  `https://gabaney.github.io/VoiceStudio/english-app/`.
 
 Progress is saved in the browser on that device only.
 
