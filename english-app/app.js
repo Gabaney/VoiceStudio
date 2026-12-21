@@ -74,12 +74,53 @@ document.getElementById("knowBtn").addEventListener("click", function () {
 });
 
 // "Say it" uses the phone's built-in voice to read the word aloud.
-document.getElementById("speakBtn").addEventListener("click", function () {
-  if (!("speechSynthesis" in window)) return;
-  const speech = new SpeechSynthesisUtterance(cardWords[cardIndex].word);
+// Phones load their voices a moment after the page opens, so we keep
+// the list up to date and pick an English voice when the button is tapped.
+let voices = [];
+function loadVoices() {
+  if ("speechSynthesis" in window) voices = speechSynthesis.getVoices();
+}
+loadVoices();
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = loadVoices;
+
+function pickEnglishVoice() {
+  loadVoices();
+  return voices.find(function (v) { return v.lang.replace("_", "-") === "en-US"; }) ||
+         voices.find(function (v) { return v.lang.toLowerCase().startsWith("en"); }) ||
+         null;
+}
+
+function showSpeakMessage(text) {
+  document.getElementById("speakMsg").textContent = text;
+}
+
+function sayWord(word) {
+  showSpeakMessage("");
+  if (!("speechSynthesis" in window)) {
+    showSpeakMessage("This browser can't read words aloud. Try Chrome.");
+    return;
+  }
+  const speech = new SpeechSynthesisUtterance(word);
   speech.lang = "en-US";
-  speechSynthesis.cancel();
+  speech.rate = 0.9;                       // a little slower, easier to hear
+  const voice = pickEnglishVoice();
+  if (voice) speech.voice = voice;
+  speech.onerror = function (e) {
+    showSpeakMessage("The phone couldn't play the voice (" + e.error + "). Check the media volume.");
+  };
+  // On Android, calling cancel() right before speak() can stop the new word,
+  // so we only cancel when something is still being spoken.
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  speechSynthesis.resume();               // wakes the voice up if Chrome paused it
   speechSynthesis.speak(speech);
+  if (!voice) {
+    showSpeakMessage("No English voice found yet. If you hear nothing, install Speech Services by Google.");
+  }
+}
+
+document.getElementById("speakBtn").addEventListener("click", function (e) {
+  e.stopPropagation();
+  sayWord(cardWords[cardIndex].word);
 });
 
 // ---------- 4. Quiz screen ----------
