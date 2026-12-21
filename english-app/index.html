@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- These two lines make the page look right on a phone screen -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn English Words</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Learn English Words</h1>
+    <!-- The three tabs at the top. app.js shows one screen at a time. -->
+    <nav>
+      <button class="tab active" data-screen="learn">Learn</button>
+      <button class="tab" data-screen="quiz">Quiz</button>
+      <button class="tab" data-screen="progress">Progress</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Screen 1: flashcards. Tap the card to see the meaning. -->
+    <section id="learn" class="screen active">
+      <label class="level">Level
+        <select id="levelSelect">
+          <option value="all">All</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <div id="card" class="card">
+        <div id="cardWord" class="card-word"></div>
+        <div id="cardBack" class="card-back hidden">
+          <p id="cardMeaning" class="meaning"></p>
+          <p id="cardExample" class="example"></p>
+        </div>
+        <p class="hint" id="cardHint">Tap the card to see the meaning</p>
+      </div>
+      <div class="row">
+        <button id="prevBtn">Back</button>
+        <button id="speakBtn">Say it</button>
+        <button id="nextBtn">Next</button>
+      </div>
+      <button id="knowBtn" class="wide">I know this word</button>
+      <p id="cardCount" class="small"></p>
+    </section>
+
+    <!-- Screen 2: quiz. Pick the right meaning out of four. -->
+    <section id="quiz" class="screen">
+      <p id="quizScore" class="small"></p>
+      <div class="card">
+        <p class="small">What does this word mean?</p>
+        <div id="quizWord" class="card-word"></div>
+      </div>
+      <div id="choices" class="choices"></div>
+      <p id="quizFeedback" class="feedback"></p>
+      <button id="quizNext" class="wide hidden">Next question</button>
+    </section>
+
+    <!-- Screen 3: progress. Saved on this phone only. -->
+    <section id="progress" class="screen">
+      <div class="stats">
+        <div><span id="statKnown">0</span><small>words known</small></div>
+        <div><span id="statQuiz">0%</span><small>quiz right</small></div>
+        <div><span id="statTotal">0</span><small>words in app</small></div>
+      </div>
+      <h2>Words you know</h2>
+      <ul id="knownList"></ul>
+      <button id="resetBtn" class="wide danger">Start over</button>
+    </section>
+  </main>
+
+  <!-- The word list comes first, then the code that uses it -->
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
